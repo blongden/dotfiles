@@ -1,0 +1,70 @@
+/* anyrun — matched to wofi/waybar (terminal / monospace vibe) */
+
+/* tinty:start — rewritten by ~/.config/tinted-theming/tinty/fanout.sh */
+@define-color bg     #1d1f21;
+@define-color bg2    #282a2e;
+@define-color line   #373b41;
+@define-color dim    #969896;
+@define-color fg     #c5c8c6;
+@define-color red    #cc6666;
+@define-color orange #de935f;
+@define-color yellow #f0c674;
+@define-color green  #b5bd68;
+@define-color aqua   #8abeb7;
+@define-color blue   #81a2be;
+@define-color purple #b294bb;
+/* tinty:end */
+* {
+    font-family: "Iosevka Nerd Font", "Iosevka", monospace;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+window { background: transparent; }
+
+box.main {
+    padding: 10px;
+    background-color: @bg;
+    border: 1px solid @line;
+    border-top: 2px solid @yellow;   /* accent, like waybar's edge */
+    border-radius: 3px;
+    color: @fg;
+}
+
+/* search field: flat, underlined */
+text {
+    min-height: 24px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid @yellow;
+    border-radius: 0;
+    background-color: @bg;
+    color: @fg;
+    caret-color: @yellow;
+}
+
+.matches, list.plugin { background-color: transparent; }
+
+/* result rows: square, left accent bar on selection.
+ * NB anyrun puts .match on the row, its inner box, the icon AND the text box —
+ * scope by widget type or padding/borders stack up. */
+row.match {
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 0;
+    border-left: 2px solid transparent;
+}
+box.match, label.match { padding: 0; margin: 0; background: transparent; color: @fg; }
+image.match { -gtk-icon-size: 24px; padding: 0; margin: 0; }
+row.match:selected {
+    background-color: @bg2;
+    border-left: 2px solid @yellow;
+}
+row.match:selected label.title {
+    color: @yellow;
+    font-weight: 700;
+}
+label.match.description {
+    font-size: 11px;
+    color: @dim;
+}

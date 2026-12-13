@@ -11,7 +11,7 @@
 --
 -- Substitutions where a stock program isn't installed here:
 --   * fileManager: dolphin -> kitty
---   * menu:        hyprlauncher -> wofi --show drun
+--   * menu:        hyprlauncher -> anyrun (apps + inline calculator; was wofi)
 --
 -- Full customised config preserved at hyprland.lua.customized.bak
 -- Wiki: https://wiki.hypr.land/
@@ -46,7 +46,7 @@ hl.monitor({ output = "",      mode = "preferred",    position = "auto",        
 local terminal    = "kitty"
 local browser     = "chromium"
 local fileManager = "kitty --class yazi -e yazi"  -- yazi TUI (stock: dolphin, not installed)
-local menu        = "wofi --show drun"            -- stock: hyprlauncher (not installed)
+local menu        = "anyrun"                      -- apps + inline calc (2+2 → Enter copies); talks to the `anyrun daemon` below. Was: wofi --show drun
 
 -------------------
 ----- AUTOSTART ----
@@ -58,6 +58,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/waybar/scripts/wattson-refresh.sh")   -- nudge custom/wattson ~30s past each :00/:30 Agile boundary
     hl.exec_cmd("command -v eww >/dev/null && eww daemon")   -- widget daemon (wattson popover; opened from the waybar module)
     hl.exec_cmd("dunst")
+    hl.exec_cmd("anyrun daemon")   -- Mod+D launcher; the daemon owns the clipboard, so calc-result copy survives the window closing
     hl.exec_cmd("wl-paste --type text  --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("hypridle")   -- idle: screensaver @5min, dpms off @30min (~/.config/hypr/hypridle.conf)

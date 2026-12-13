@@ -37,7 +37,7 @@ repl() {
     ' "$_f" > "$_tmp" && cat "$_tmp" > "$_f" && rm -f "$_tmp"
 }   # cat >, not mv — mv would replace a stow symlink with a plain file
 
-# ---- waybar + wofi : GTK CSS @define-color block ---------------------------
+# ---- waybar + wofi + anyrun : GTK CSS @define-color block ---------------------------
 css_block() {
     cat <<EOF
 @define-color bg     #$BG;
@@ -54,7 +54,7 @@ css_block() {
 @define-color purple #$PURPLE;
 EOF
 }
-for f in "$CFG/waybar/style.css" "$CFG/wofi/style.css"; do
+for f in "$CFG/waybar/style.css" "$CFG/wofi/style.css" "$CFG/anyrun/style.css"; do
     [ -f "$f" ] && css_block | repl "$f" 'tinty:start' 'tinty:end'
 done
 

@@ -1,0 +1,4 @@
+Config(
+  prefix: "",               // no prefix: expressions show inline with app results
+  pull_currencies: false,   // don't fetch rinkcalc.app currency data on every daemon start
+)

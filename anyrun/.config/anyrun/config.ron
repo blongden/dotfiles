@@ -1,0 +1,35 @@
+// anyrun — Mod+D launcher (replaced `wofi --show drun`, 2026-12-13).
+// Apps + inline calculator: type `2+2` → `4`, Enter copies it.
+// Binaries: ~/.local/bin/{anyrun,anyrun-provider}; plugins: ~/.local/share/anyrun/plugins
+// (searched by anyrun-provider — kept out of this stow dir on purpose).
+// Clipboard copy only works via the daemon (`anyrun daemon`, autostarted in hyprland.lua).
+Config(
+  x: Fraction(0.5),
+  y: Fraction(0.25),
+  width: Absolute(560),
+  height: Absolute(1),
+  hide_icons: false,
+  ignore_exclusive_zones: false,
+  layer: Overlay,
+  hide_plugin_info: true,
+  close_on_click: true,
+  show_results_immediately: false,
+  max_entries: Some(10),
+
+  // order = priority in the result list
+  plugins: [
+    "libapplications.so",
+    "librink.so",
+  ],
+
+  keybinds: [
+    Keybind(key: "Return",       action: Select),
+    Keybind(key: "Up",           action: Up),
+    Keybind(key: "Down",         action: Down),
+    Keybind(key: "ISO_Left_Tab", action: Up, shift: true),
+    Keybind(key: "Tab",          action: Down),
+    Keybind(key: "k",            action: Up,   ctrl: true),   // as wofi key_up
+    Keybind(key: "j",            action: Down, ctrl: true),   // as wofi key_down
+    Keybind(key: "Escape",       action: Close),
+  ],
+)

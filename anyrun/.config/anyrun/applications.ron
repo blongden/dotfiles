@@ -1,0 +1,6 @@
+Config(
+  desktop_actions: false,   // as wofi no_actions
+  max_entries: 8,
+  hide_description: true,
+  terminal: Some(Terminal(command: "kitty", args: "-e {}")),
+)
