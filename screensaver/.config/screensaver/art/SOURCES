@@ -5,3 +5,6 @@ Art sources:
   ice-bbs.txt         - iCE BBS ad 1993, textfiles.com/art/152614.txt (cp437 -> utf8)
   spiked.txt          - 'SPIKED!' game title, textfiles.com/art/13.asc (cp437 -> utf8)
   buddy-*/debian-*/commodore-*  - generated with toilet/figlet
+  anyrun claude eww golded neovim pipewire syncterm tinty tmux  - toilet -f bigmono12
+  ../seasons/*        - drawn for buddy (rendered from shape functions, Dec 2026)
+  ../gloaming/*.ansi  - The Gloaming BBS (~/Dev/gloaming, internal/**/*.ans), CP437 -> utf8 + 24-bit SGR

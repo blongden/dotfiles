@@ -88,6 +88,7 @@ chromium             # default browser + ws2/ws3 --app windows
 
 # --- screensaver engine ---
 pipx                 # then: pipx install terminaltexteffects   (provides `tte`)
+toilet               # screensaver date cards (sleeps to go, hours to new year)
 
 # --- NOT in apt, install by hand (see README.md) ---
 #   herdr            -> github.com/herdrdev/herdr releases, binary into ~/.local/bin
